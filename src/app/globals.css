@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens. The defaults below are overridden at runtime by the theme
+ * saved in the admin dashboard (inline style on <html>) and by the colour
+ * panel preview. See src/lib/theme.ts.
+ */
+:root {
+  --primary: #5b6b3a;
+  --primary-foreground: #ffffff;
+  --accent: #c8a96a;
+  --background: #faf8f3;
+  --surface: #ffffff;
+  --foreground: #2b2a26;
+  --muted: #6f6b62;
+  --border: #e7e2d6;
+  --radius: 12px;
+  --heading-font: Georgia, serif;
+  --body-font: system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --radius-card: var(--radius);
+  --radius-btn: calc(var(--radius) * 0.66);
+
+  --font-heading: var(--heading-font);
+  --font-sans: var(--body-font);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--body-font);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--heading-font);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+}
+
+/* Shared form controls & building blocks */
+@utility input {
+  @apply w-full rounded-btn border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-60;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-foreground;
+}
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-btn px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-primary-foreground hover:brightness-110 active:brightness-95;
+}
+@utility btn-outline {
+  @apply btn border border-border bg-surface text-foreground hover:border-primary hover:text-primary;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-foreground/5 hover:text-foreground;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility card {
+  @apply rounded-card border border-border bg-surface;
+}
