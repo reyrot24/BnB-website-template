@@ -92,7 +92,7 @@ This template is intentionally "not connected anywhere". Before going live:
 
 1. **Set `SESSION_SECRET`** in `.env.local` / your host to a long random string.
 2. **Change the admin login** in Settings → Account.
-3. **Persistence**: `data/db.json` works on a single server with a persistent disk (a VPS, Docker volume, Railway/Render disk…). Serverless hosts (e.g. Vercel) have a read-only/ephemeral filesystem — replace `readDb`/`updateDb` in `src/lib/db.ts` with a real database (Postgres, SQLite/Turso, Supabase…) and `saveUpload` in `src/lib/uploads.ts` with object storage (S3, R2, Vercel Blob…). Nothing else needs to change.
+3. **Persistence**: `data/db.json` works on a single server with a persistent disk (a VPS, Docker volume, Railway/Render disk…). Vercel deployments use `/tmp` for a demo database and uploads, but that filesystem is ephemeral and changes may disappear between requests or deployments. For a durable production site, replace `readDb`/`updateDb` in `src/lib/db.ts` with a real database (Postgres, SQLite/Turso, Supabase…) and `saveUpload` in `src/lib/uploads.ts` with object storage (S3, R2, Vercel Blob…). Nothing else needs to change.
 4. **Email notifications**: hook into `createBooking` / `sendMessage` in `src/lib/actions/public.ts` (e.g. Resend, Postmark) to notify yourself and guests.
 5. **Payments** (optional): add a Stripe Checkout step after `createBooking`.
 

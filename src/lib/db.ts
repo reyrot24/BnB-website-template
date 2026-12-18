@@ -1,5 +1,6 @@
 import "server-only";
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { connection } from "next/server";
 import { hashPassword } from "./password";
@@ -15,7 +16,11 @@ import type { Database } from "./types";
  * the app only talks to these two functions.
  */
 
-export const DATA_DIR = path.join(process.cwd(), "data");
+// Vercel's application directory is read-only. Use its writable temporary
+// filesystem for demo deployments; changes are ephemeral and may disappear.
+export const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "bnb-template")
+  : path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 
 export const DEFAULT_ADMIN_PASSWORD = "admin123";
